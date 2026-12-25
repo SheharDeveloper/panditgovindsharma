@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pandit Govent</title>
+<meta name="claude:search" content="Website for a Hindu priest, Pandit Govent, with a 3D temple at sunrise that you can turn by dragging. Visitors ring the temple bell, float a diya on the water, look at 3D models for six pujas with their samagri lists, and write a booking request. Marigold, sindoor red and maroon colours. Also: pandit ji website, puja booking page, 3D temple landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gold:#ffb41f;--maroon:#560d28;--deep:#3f071c;--red:#cf2a1c;--pink:#ffd3c4;--ink:#3f071c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--gold);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,50px)}p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 22px;border:0;border-radius:6px;background:var(--maroon);color:#fff;font:700 17px/1.2 Mukta,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red)}.btn.alt{background:#fff;color:var(--maroon)}.btn.alt:hover{background:var(--pink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:5;background:var(--maroon);color:#fff}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:0 max(16px,2vw);max-width:1320px}
+.top b{font:400 22px/1 "Yatra One",serif;white-space:nowrap}.top nav{display:flex;gap:4px}
+.top a{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500}.top a:hover{color:var(--gold)}
+.top a:focus-visible{outline-color:var(--gold)}
+#home{position:relative;padding-top:60px;height:210vh;height:210svh;background:linear-gradient(#ffb41f,#ffc861 45%,#ff9f83 100%)}
+.stage{position:sticky;top:60px;height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:540px;overflow:hidden;background:linear-gradient(#ffb41f,#ffc65a 38%,#ffa483 62%,#f0745f)}
+#temple{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#temple:active{cursor:grabbing}
+.panel{position:absolute;left:max(5vw,16px);z-index:2;pointer-events:none}.panel>*{pointer-events:auto}
+.intro{top:0;height:100vh;height:100svh;min-height:600px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;width:min(460px,42vw)}
+.intro h1{font-size:clamp(46px,6.2vw,84px);line-height:.98}
+.intro p{font-size:19px;font-weight:500}.row{display:flex;flex-wrap:wrap;gap:12px}
+.wish{bottom:16vh;width:min(410px,calc(100% - 2*max(5vw,16px)));background:var(--maroon);color:#fff;padding:28px;border-radius:8px;display:grid;gap:14px;justify-items:start}
+.wish h2{font-size:34px;color:var(--gold)}
+@media(max-width:899px){.intro{justify-content:flex-start;padding-top:88px;width:calc(100% - 2*max(5vw,16px));gap:12px}.intro p{font-size:17px;max-width:44ch}.wish{bottom:auto;top:calc(110vh + 76px);top:calc(110svh + 76px);padding:18px 20px;gap:8px}.wish h2{font-size:28px}}
+@media(max-width:560px){.top nav a:not(:last-child){display:none}}
+</style>
+<header class="top"><div class="in"><b>Pandit Govent</b><nav aria-label="Main"><a href="#pujas">Pujas</a><a href="#steps">How it works</a><a href="#book">Book a puja</a></nav></div></header>
+<main>
+<section id="home">
+  <div class="stage"><canvas id="temple" role="img" aria-label="A 3D sandstone temple at sunrise beside a river, with a brass bell at its door and lamps floating on the water. Drag to turn it."></canvas></div>
+  <div class="panel intro">
+    <h1>Pandit Govent</h1>
+    <p>Puja, havan and sanskar for your home and family, performed with proper vidhi and every mantra explained.</p>
+    <div class="row"><a class="btn" href="#book">Book a puja</a><button class="btn alt" id="ring" type="button">Ring the bell</button></div>
+  </div>
+  <div class="panel wish">
+    <h2>Float a diya</h2>
+    <p>Think of someone you love, then set a lamp on the water for them.</p>
+    <button class="btn alt" id="light" type="button">Light a diya</button>
+    <span id="count" role="status"></span>
+  </div>
+</section>
+
+<style>
+#pujas{background:var(--maroon);color:#fff}
+#pujas h2{color:var(--gold);margin-bottom:28px}#pujas :focus-visible{outline-color:var(--gold)}
+.show{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:center}
+#tabs{display:grid;gap:6px}
+#tabs button{min-height:58px;padding:8px 16px;text-align:left;border:0;border-radius:6px;background:none;color:#fff;font:500 18px/1.2 Mukta,sans-serif;cursor:pointer}
+#tabs button:hover{background:#741a3b}#tabs [aria-selected=true]{background:var(--gold);color:var(--deep);font-weight:700}
+.plate{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#ffc95c,#f58a3c 78%)}
+#model{position:absolute;inset:-4%;width:108%;height:108%;touch-action:pan-y;cursor:grab}
+#info{display:grid;gap:14px;min-height:400px;align-content:center}#info h3{font-size:36px}#info .hi{font-size:22px;color:var(--gold)}
+#info ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}#info li{background:#741a3b;border-radius:5px;padding:4px 12px;font-size:16px}
+#info strong{color:var(--gold)}.note{font-size:15px;margin-top:28px;opacity:.9}
+@media(max-width:999px){.show{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tabs{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}#tabs button{background:#741a3b;padding:8px 12px}#tabs [aria-selected=true]{background:var(--gold)}}
+@media(max-width:640px){.show{grid-template-columns:minmax(0,1fr)}#tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#tabs button{font-size:16px}.plate{width:min(100%,340px);margin:12px auto}#info{min-height:0}}
+</style>
+<section id="pujas" class="band"><div class="in">
+  <h2>Choose your puja</h2>
+  <div class="show">
+    <div id="tabs" role="tablist" aria-label="Pujas"></div>
+    <div class="plate"><canvas id="model" role="img" aria-label="3D model for the chosen puja. Drag to turn it."></canvas></div>
+    <div id="info" role="tabpanel" aria-live="polite"></div>
+  </div>
+  <p class="note">Times are typical and samagri lists are a starting point. Both change with family tradition, and Pandit Govent confirms them with you.</p>
+</div></section>
+
+<style>
+#steps{background:var(--gold)}#steps ol{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+#steps li{display:grid;gap:10px;align-content:start}#steps h3{font-size:25px}#steps svg{width:100%;max-width:150px;height:auto}
+@media(max-width:899px){#steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){#steps ol{grid-template-columns:1fr}#steps li{grid-template-columns:84px minmax(0,1fr);column-gap:18px}#steps svg{grid-row:span 2}}
+</style>
+<section id="steps" class="band"><div class="in"><h2>From first call to prasad</h2><ol>
+<li><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M12 14h78a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H48L28 90V70H12a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#560d28"/><path d="M22 34h58M22 50h38" stroke="#ffb41f" stroke-width="6" stroke-linecap="round"/></svg><h3>Tell him the occasion</h3><p>Share the puja, your city and the dates that suit your family.</p></li>
+<li><svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="54" cy="50" r="44" fill="#cf2a1c"/><circle cx="54" cy="50" r="30" fill="#ffd3c4"/><path d="M54 50V28M54 50l15 9" stroke="#560d28" stroke-width="6" stroke-linecap="round"/></svg><h3>Fix the muhurat</h3><p>He checks the panchang and agrees an auspicious time with you.</p></li>
+<li><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M30 40q-12-24 24-32 36 8 24 32z" fill="#2f7a3b"/><circle cx="54" cy="30" r="15" fill="#8a4a22"/><path d="M32 42h44l-4 8q22 12 10 32-6 12-28 12t-28-12q-12-20 10-32z" fill="#cf2a1c"/><path d="M24 66h60" stroke="#ffd3c4" stroke-width="6"/></svg><h3>Gather the samagri</h3><p>You get a list to buy, or ask him to bring the items along.</p></li>
+<li><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M54 6q26 30 0 50-26-20 0-50z" fill="#cf2a1c"/><path d="M54 26q12 16 0 28-12-12 0-28z" fill="#fff3c9"/><path d="M6 56h96q-8 34-48 34T6 56z" fill="#560d28"/></svg><h3>Sit for the puja</h3><p>Follow each step with its meaning, then aarti and prasad together.</p></li>
+</ol></div></section>
+
+<style>
+#book{background:var(--pink)}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,6vw,90px);align-items:start}
+.side{display:grid;gap:20px}.side dl{margin:0;display:grid;gap:14px}.side dt{font-weight:700}.side dd{margin:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.full{grid-column:1/-1}
+label{display:grid;gap:5px;font-weight:700}
+input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--maroon);border-radius:6px;background:#fff;color:var(--ink);font:500 17px/1.4 Mukta,sans-serif}
+#out{grid-column:1/-1;background:#fff;padding:20px;border-radius:6px;display:grid;gap:14px;justify-items:start}#out[hidden]{display:none}#msg{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#fff}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}footer b{font:400 34px/1.1 "Yatra One",serif;color:var(--gold);display:block}footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:20px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="book" class="band"><div class="in cols">
+  <div class="side"><h2>Ask for a date</h2><p>Fill this in and the page writes a clear message for Pandit Govent, ready to send.</p>
+    <dl><div><dt>Phone and WhatsApp</dt><dd id="ph">Number to be added</dd></div><div><dt>City and areas served</dt><dd id="ct">To be added</dd></div></dl></div>
+  <form id="f">
+    <label for="name">Your name<input id="name" autocomplete="name" required></label>
+    <label for="mobile">Your mobile<input id="mobile" type="tel" autocomplete="tel" required></label>
+    <label for="puja">Puja<select id="puja"></select></label>
+    <label for="day">Preferred date<input id="day" type="date"></label>
+    <label class="full" for="place">Area and city<input id="place" required></label>
+    <label class="full" for="more">Anything he should know<textarea id="more" rows="3"></textarea></label>
+    <button class="btn full" type="submit">Write my request</button>
+    <div id="out" hidden><p id="msg"></p><div class="row"><button class="btn" type="button" id="copy">Copy message</button><a class="btn" id="wa" target="_blank" rel="noopener" hidden>Send on WhatsApp</a></div><span id="st" role="status"></span></div>
+  </form>
+</div></section>
+</main>
+<footer class="band"><div class="in"><div><b>Pandit Govent</b>Puja, havan and sanskar</div><nav aria-label="Footer"><a href="#home">Temple</a><a href="#pujas">Pujas</a><a href="#book">Book a puja</a></nav></div></footer>
+
+<script>
+{ // ---------- Pandit Govent's details: fill these in ----------
+const PHONE='';   // with country code, digits only, e.g. 91XXXXXXXXXX
+const CITY='';
+const $=i=>document.getElementById(i);
+window.PUJAS=[
+ {k:'griha',n:'Griha Pravesh',h:'गृह प्रवेश',t:'2 to 3 hours',d:'The first entry into a new home. A filled kalash crosses the threshold, followed by Ganesh puja, Vastu puja and a small havan.',s:['Kalash','Coconut','Mango leaves','Rice','Milk','Havan samagri']},
+ {k:'vivah',n:'Vivah Sanskar',h:'विवाह संस्कार',t:'3 to 5 hours',d:'The wedding under the mandap: kanyadaan, vivah homa around the sacred fire, and the seven steps, each vow explained to the couple.',s:['Garlands','Sindoor','Mangalsutra','Puffed rice','Ghee','Havan wood']},
+ {k:'katha',n:'Satyanarayan Katha',h:'सत्यनारायण कथा',t:'2 to 3 hours',d:'The five-chapter story of Lord Vishnu as Satyanarayan, often held on Purnima or after good news in the family.',s:['Banana leaves','Panchamrit','Tulsi','Sooji prasad','Fruit','Yellow cloth']},
+ {k:'rudra',n:'Rudrabhishek',h:'रुद्राभिषेक',t:'1.5 to 3 hours',d:'Water, milk and honey poured over the Shivling while the Rudram is recited. Often chosen for Mondays, Shravan and Mahashivratri.',s:['Milk','Honey','Curd','Gangajal','Bel patra','Bhasma']},
+ {k:'graha',n:'Navagraha Shanti',h:'नवग्रह शांति',t:'2 to 3 hours',d:'Prayers to the nine grahas, with Surya at the centre, each honoured with its own colour, grain and mantra.',s:['Nine grains','Nine cloths','Flowers','Sesame','Ghee','Supari']},
+ {k:'havan',n:'Havan',h:'हवन',t:'1 to 2 hours',d:'Offerings of ghee and herbs into the sacred fire, for a birthday, a new shop, or simply a fresh start.',s:['Havan kund','Mango wood','Ghee','Havan samagri','Camphor','Dry coconut']}];
+$('puja').innerHTML=PUJAS.map(p=>`<option>${p.n}</option>`).join('')+'<option>Something else</option>';
+$('tabs').innerHTML=PUJAS.map((p,i)=>`<button type="button" role="tab" id="t-${p.k}" data-i="${i}">${p.n}</button>`).join('');
+let cur=0;
+window.pick=i=>{cur=i;const p=PUJAS[i];[...$('tabs').children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ $('info').innerHTML=`<span class="hi" lang="hi">${p.h}</span><h3>${p.n}</h3><p>${p.d}</p><p><strong>Usually takes</strong> ${p.t}</p><strong>Samagri to keep ready</strong><ul>${p.s.map(x=>`<li>${x}</li>`).join('')}</ul><div><a class="btn alt" href="#book" id="want">Ask for this puja</a></div>`;
+ $('want').onclick=()=>{$('puja').value=p.n;$('puja').dispatchEvent(new Event('input',{bubbles:true}))};window.showModel?.(i)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('tabs').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((cur+d+6)%6);$('tabs').children[cur].focus()}};
+pick(0);window.curPuja=()=>cur;
+if(PHONE){$('ph').textContent='+'+PHONE}if(CITY)$('ct').textContent=CITY;
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim(),d=v('day');
+ const date=d?new Date(d+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'Please suggest one';
+ const m=`Namaste Pandit Govent ji,\nI would like to request a puja.\n\nPuja: ${v('puja')}\nPreferred date: ${date}\nPlace: ${v('place')}\nName: ${v('name')}\nMobile: ${v('mobile')}${v('more')?'\nNote: '+v('more'):''}`;
+ $('msg').textContent=m;$('out').hidden=false;$('st').textContent=PHONE?'Nothing is sent until you press send in WhatsApp.':'Nothing has been sent yet. Copy the message and send it to Pandit Govent yourself.';
+ if(PHONE){$('wa').hidden=false;$('wa').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(m)}
+ $('out').scrollIntoView({block:'nearest'})};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('st').textContent='Copied.'}catch{const r=document.createRange();r.selectNodeContents($('msg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('st').textContent='Selected. Now copy it from your keyboard or menu.'}};
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+if(window.THREE)try{
+let last=0,queued=false;
+const T=THREE,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.85,...o});
+const STONE=mat('#e8896a'),STONE2=mat('#cf6550'),PALE=mat('#ffc7a2'),GOLD=mat('#ffbe2e',{metalness:.35,roughness:.32,emissive:'#7a3a00',emissiveIntensity:.35}),
+ RED=mat('#cf2a1c'),CLAY=mat('#a8431f'),LEAF=mat('#2f7a3b',{side:2}),DARK=mat('#3f071c'),WHITE=mat('#fff3e2'),WOOD=mat('#7a3d1d'),BLACK=mat('#3a3038',{roughness:.3});
+const add=(g,geo,m,x=0,y=0,z=0,f)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;f&&f(o);g.add(o);return o};
+const box=(g,w,h,d,m,x,y,z,f)=>add(g,new T.BoxGeometry(w,h,d),m,x,y,z,f);
+const cyl=(g,a,b,h,m,x,y,z,n=24,f)=>add(g,new T.CylinderGeometry(a,b,h,n),m,x,y,z,f);
+const lathe=(pts,n=40)=>new T.LatheGeometry(new T.SplineCurve(pts.map(p=>new T.Vector2(...p))).getPoints(40).map(p=>new T.Vector2(Math.max(0,p.x),p.y)),n);
+const KAL=lathe([[0,0],[.35,.02],[.62,.35],[.55,.75],[.26,1],[.3,1.1],[.42,1.16]]);
+const TEAR=lathe([[0,0],[.2,.12],[.24,.3],[.13,.62],[0,1]],14);
+const FO=new T.MeshBasicMaterial({color:'#ff5a14',fog:false}),FI=new T.MeshBasicMaterial({color:'#fff0a0',fog:false});
+const flame=s=>{const g=new T.Group();g.add(new T.Mesh(TEAR,FO));const i=new T.Mesh(TEAR,FI);i.scale.set(.55,.6,1.35);i.position.z=.03;g.add(i);g.scale.setScalar(s);g.userData.s=s;g.userData.p=Math.random()*9;return g};
+const flick=(f,t)=>{const s=f.userData.s,p=f.userData.p;f.scale.set(s*(1+.08*Math.sin(t*11+p)),s*(1+.16*Math.sin(t*8+p)),s);f.rotation.z=.08*Math.sin(t*5+p)};
+const BOWL=lathe([[0,0],[.3,.03],[.5,.24],[.44,.25],[.3,.14],[0,.12]],24);
+const diya=()=>{const g=new T.Group();add(g,BOWL,CLAY);const f=flame(.5);f.position.set(0,.16,0);g.add(f);g.userData.f=f;return g};
+const lights=(s,x)=>{s.add(new T.HemisphereLight('#fff0d0','#b0405a',1.7));const d=new T.DirectionalLight('#fff0cc',3);d.position.set(x,13,13);s.add(d);return d};
+const rend=c=>{const r=new T.WebGLRenderer({canvas:c,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;return r};
+const dragger=(c,o)=>{let x=null;c.addEventListener('pointerdown',e=>{x=e.clientX});addEventListener('pointermove',e=>{if(x!==null){o.v=(e.clientX-x)*.008;o.a+=o.v;x=e.clientX;o.go?.()}});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{x=null})};
+
+// ================= Temple scene
+const R=rend($('temple')),S=new T.Scene(),C=new T.PerspectiveCamera(36,1,.1,200);S.fog=new T.Fog('#ffa483',30,85);
+const sun=lights(S,-9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.04;Object.assign(sun.shadow.camera,{left:-12,right:12,top:14,bottom:-6});
+const W=new T.Group();
+// ghat steps
+for(let i=0;i<7;i++)box(W,13-i*.55,.24,13-i*.9,i%2?PALE:STONE,0,.12+i*.24,-i*.05);
+const Y=1.68;
+const tower=(x,y,z,w,h,n)=>{ // curved Nagara shikhara from stacked, notched layers
+ for(let i=0;i<n;i++){const t=i/n,k=w*(1-.72*Math.pow(t,1.9)),lh=h/n,a=i%2?.93:1,m=i%2?STONE2:STONE;
+  box(W,k*a*.78,lh,k*a,m,x,y+lh*(i+.5),z);box(W,k*a,lh,k*a*.78,m,x,y+lh*(i+.5),z);box(W,k*a*1.1,lh*.94,k*a*.34,i%2?STONE:PALE,x,y+lh*(i+.5),z);box(W,k*a*.34,lh*.94,k*a*1.1,i%2?STONE:PALE,x,y+lh*(i+.5),z)}
+ const r=w*.24,am=new T.SphereGeometry(r,48,14),p=am.attributes.position;
+ for(let i=0;i<p.count;i++){const q=1+.09*Math.cos(Math.atan2(p.getZ(i),p.getX(i))*16);p.setXYZ(i,p.getX(i)*q*1.3,p.getY(i)*.5,p.getZ(i)*q*1.3)}am.computeVertexNormals();
+ cyl(W,r*.8,r*.8,r*.5,STONE2,x,y+h+r*.1,z);add(W,am,PALE,x,y+h+r*.65,z);add(W,KAL,GOLD,x,y+h+r*1.05,z,o=>o.scale.setScalar(r*.95));add(W,new T.ConeGeometry(r*.22,r*1,12),GOLD,x,y+h+r*2.6,z);return y+h+r*3};
+// sanctum
+box(W,4.5,.3,4.5,PALE,0,Y+.15,-1.8);box(W,3.7,2.3,3.7,STONE,0,Y+1.4,-1.8);box(W,4.05,.2,4.05,PALE,0,Y+2.6,-1.8);box(W,3.9,.14,3.9,RED,0,Y+2.8,-1.8);
+for(const s of[-1,1]){box(W,.14,1.3,.8,DARK,s*1.86,Y+1.4,-1.8);box(W,.24,.14,1.1,PALE,s*1.9,Y+2.12,-1.8)}
+const topY=tower(0,Y+2.87,-1.8,3.5,5,30);
+for(const[a,b]of[[-1,-3.4],[1,-3.4],[-1,-.3],[1,-.3]])tower(a*1.62,Y+2.87,b,1.05,1.6,14);
+// mandapa porch
+box(W,4,.3,3.4,PALE,0,Y+.15,2);
+for(const x of[-1.55,1.55])for(const z of[.7,3.3]){box(W,.52,.3,.52,STONE2,x,Y+.45,z);cyl(W,.17,.21,1.7,PALE,x,Y+1.45,z,8);cyl(W,.25,.25,.12,RED,x,Y+1.35,z,16);box(W,.55,.2,.55,STONE2,x,Y+2.38,z)}
+box(W,4.1,.26,3.5,PALE,0,Y+2.6,2);box(W,3.8,.12,3.2,RED,0,Y+2.79,2);
+for(let i=0;i<9;i++){const k=1-i*.1;box(W,3.6*k,.17,3*k,i%2?STONE2:STONE,0,Y+2.93+i*.17,2)}
+add(W,new T.SphereGeometry(.34,24,12),PALE,0,Y+4.5,2,o=>o.scale.y=.6);add(W,KAL,GOLD,0,Y+4.65,2,o=>o.scale.setScalar(.34));
+// glowing doorway
+box(W,1.75,2.1,.1,GOLD,0,Y+1.35,.08);box(W,1.4,1.9,.12,new T.MeshBasicMaterial({color:'#7d1230'}),0,Y+1.25,.1);
+add(W,new T.CircleGeometry(.52,40),new T.MeshBasicMaterial({color:'#ffd65c'}),0,Y+1.12,.18);
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const paint=()=>{x.clearRect(0,0,256,256);x.fillStyle='#b81f16';x.textAlign='center';x.textBaseline='middle';x.font='170px Mukta,"Noto Sans Devanagari",sans-serif';x.fillText('ॐ',128,138);tx.needsUpdate=true};paint();document.fonts?.load('170px Mukta','ॐ').then(()=>{paint();dirty()}).catch(()=>{});
+ add(W,new T.PlaneGeometry(.95,.95),new T.MeshBasicMaterial({map:tx,transparent:true}),0,Y+1.12,.2,o=>o.castShadow=false)}
+// marigold garlands
+{const pts=[];const sw=(x0,z0,x1,z1,y,dip)=>{for(let i=0;i<=22;i++){const t=i/22;pts.push([x0+(x1-x0)*t,y-dip*4*t*(1-t),z0+(z1-z0)*t])}};
+ for(let i=0;i<4;i++)sw(-1.9+i*.95,3.8,-.95+i*.95,3.8,Y+2.5,.38);
+ for(const s of[-1,1]){for(let i=0;i<3;i++)sw(s*2.08,.5+i*1.1,s*2.08,1.6+i*1.1,Y+2.5,.35);for(let i=0;i<13;i++)pts.push([s*1.94,Y+2.45-i*.09,3.82])}
+ const im=new T.InstancedMesh(new T.IcosahedronGeometry(.075,1),mat('#fff'),pts.length),M=new T.Matrix4();pts.forEach((p,i)=>{im.setMatrixAt(i,M.makeTranslation(...p));im.setColorAt(i,new T.Color(i%5?'#ff9a0a':'#ffe04a'))});im.castShadow=true;W.add(im)}
+// steps with standing lamps
+for(const s of[-1,1])for(const z of[4.6,5.7]){const y=z<5?.24*5:.24*3;cyl(W,.05,.16,.8,GOLD,s*2.5,y+.4+.1,z,12);const d=diya();d.position.set(s*2.5,y+.9,z);W.add(d)}
+S.add(W);
+const mirror=W.clone();mirror.scale.y=-1;mirror.traverse(o=>{o.castShadow=o.receiveShadow=false});S.add(mirror);
+// flag
+const flagG=new T.PlaneGeometry(1.7,.85,16,4);{const p=flagG.attributes.position;for(let i=0;i<p.count;i++){const u=(p.getX(i)+.85)/1.7;p.setX(i,u*1.7);p.setY(i,p.getY(i)*(1-u*.95))}}flagG.userData.b=flagG.attributes.position.array.slice();
+cyl(S,.035,.035,2,GOLD,.0,topY+.5,-1.8,8);const flag=add(S,flagG,mat('#d8260f',{side:2}),.02,topY+1,-1.8);
+// bell
+const bell=new T.Group();bell.scale.setScalar(.6);bell.position.set(0,Y+2.52,3.05);cyl(bell,.022,.022,.5,GOLD,0,-.25,0,8);
+add(bell,lathe([[.0,.62],[.18,.58],[.24,.4],[.28,.16],[.42,0],[.36,.0]]),mat('#f2a81d',{metalness:.45,roughness:.28,side:2,emissive:'#7a3a00',emissiveIntensity:.4}),0,-1.1,0);add(bell,new T.SphereGeometry(.09,16,12),RED,0,-1.12,0);S.add(bell);
+// river, sun, hills
+const water=new T.Mesh(new T.PlaneGeometry(220,220),new T.ShaderMaterial({transparent:true,uniforms:{t:{value:0}},vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+fragmentShader:`varying vec3 w;uniform float t;void main(){float d=distance(w,cameraPosition);vec3 c=mix(vec3(.86,.27,.27),vec3(1.,.64,.50),smoothstep(12.,75.,d));
+float a=sin(w.z*3.1+sin(w.x*.7+t*.6)*1.6+t*1.1)*sin(w.x*.9-t*.4+w.z*.35);float b=sin(w.z*7.3-t*1.4+sin(w.x*1.7)*1.2)*sin(w.x*2.1+t*.5);
+float g=smoothstep(.72,.95,a*.6+b*.45);float path=exp(-pow((w.x+w.z*.12)/7.,2.));c=mix(c,vec3(1.,.86,.5),g*(.35+.6*path)*smoothstep(70.,18.,d));gl_FragColor=vec4(c,mix(.62,1.,smoothstep(26.,70.,d))+g*.2);}`}));
+water.rotation.x=-Math.PI/2;S.add(water);
+const disc=new T.Mesh(new T.CircleGeometry(11,72),new T.MeshBasicMaterial({color:'#fff0b8',fog:false}));S.add(disc);
+[['#f58f78',-62,9],['#ee7a6b',-52,6]].forEach(([c,z,h],k)=>{const s=new T.Shape();s.moveTo(-120,-1);for(let x=-120;x<=120;x+=3)s.lineTo(x,h*(.35+.3*Math.sin(x*.07+k*2)+.2*Math.sin(x*.17+k)+.06*Math.sin(x*.5)));s.lineTo(120,-1);const m=new T.Mesh(new T.ShapeGeometry(s),new T.MeshBasicMaterial({color:c,fog:false}));m.position.z=z;S.add(m)});
+// floating lamps and petals
+const lamps=[],LEAFG=new T.CircleGeometry(.72,9);
+const float=(x,z,drop)=>{const g=diya();add(g,LEAFG,LEAF,0,.03,0,o=>{o.rotation.x=-Math.PI/2;o.castShadow=false});g.position.set(x,drop?3:0,z);g.userData.x=x;g.userData.z=z;g.userData.dy=drop?3:0;g.scale.setScalar(.85);S.add(g);lamps.push(g)};
+[[-9,3],[-11,8],[-7.6,9.5],[-4,10.5],[-1.3,9],[2.4,11],[5,9.3],[8.5,7],[10,2],[-14,1],[13,9],[7,12],[-6.5,12.6],[.6,13],[15,3],[-18,6],[18,-3],[-13,-6]].forEach(p=>float(p[0],p[1]));
+const NP=90,pet=new T.InstancedMesh(new T.CircleGeometry(.1,6),new T.MeshBasicMaterial({color:'#fff',side:2}),NP),pd=[...Array(NP)].map((_,i)=>{pet.setColorAt(i,new T.Color(['#e2371c','#fff1c4','#ff7a1a'][i%3]));return[(Math.random()-.5)*26,Math.random()*13,Math.random()*20-5,Math.random()*6]});pet.frustumCulled=false;S.add(pet);
+
+let P=0,swing=0,lit=0,t=2,vis=true;const O={a:0,v:0,go:()=>dirty()};dragger($('temple'),O);
+const size=(r,c,cam)=>{const w=c.clientWidth,h=c.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();return[w,h]};
+const M4=new T.Matrix4(),E=new T.Euler(),Q=new T.Quaternion(),V=new T.Vector3(),ONE=new T.Vector3(1,1,1);
+const draw=()=>{
+ const e=P*P*(3-2*P),wide=innerWidth>=900,as=C.aspect,far=Math.max(1,Math.min(1.75,1.12/as));
+ const ang=.42+O.a-.5*e*(.42)/.5*1+ (still?0:Math.sin(t*.16)*.05),dist=(26-6.5*e)*far,ty=(wide?5.2:4.9)-(wide?2.9:1.7)*e;
+ C.position.set(Math.sin(ang)*dist,3.4+1.6*e+(far-1)*2,Math.cos(ang)*dist);C.lookAt(0,ty,.5*e);
+ const w=$('temple').clientWidth,h=$('temple').clientHeight;C.setViewOffset(w,h,wide?-w*.2:0,wide?h*.02:-h*(.16-.02*e),w,h);
+ V.set(0,0,0).sub(C.position).setY(0).normalize();disc.position.set(V.x*46,9.5,V.z*46);disc.lookAt(C.position.x,9.5,C.position.z);
+ water.material.uniforms.t.value=t;swing*=.985;bell.rotation.x=Math.sin(t*5)*swing;
+ const b=flagG.userData.b,p=flagG.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(b[i*3]*4-t*5)*.16*b[i*3]);p.needsUpdate=true;flagG.computeVertexNormals();
+ for(const l of lamps){const u=l.userData;u.dy*=.94;l.position.y=.02+u.dy+Math.sin(t*1.3+u.x)*.035;l.position.x=u.x+Math.sin(t*.2+u.z)*.5;l.position.z=u.z+Math.cos(t*.17+u.x)*.3;flick(u.f,t);u.f.rotation.y=C.rotation.y}
+ pd.forEach((q,i)=>{const y=((q[1]-t*.55)%13+13)%13;pet.setMatrixAt(i,M4.compose(V.set(q[0]+Math.sin(t*.6+q[3])*.9,y,q[2]),Q.setFromEuler(E.set(t+q[3],t*.7+q[3],0)),ONE))});pet.instanceMatrix.needsUpdate=true;
+ R.render(S,C);R.shadowMap.autoUpdate=false};
+
+// ================= Puja models
+const R2=rend($('model')),S2=new T.Scene(),C2=new T.PerspectiveCamera(30,1,.1,50),L2=lights(S2,-6);L2.castShadow=true;L2.shadow.mapSize.set(1024,1024);L2.shadow.bias=-.001;L2.shadow.normalBias=.03;Object.assign(L2.shadow.camera,{left:-3,right:3,top:4,bottom:-3});
+C2.position.set(0,2.9,8.4);C2.lookAt(0,1.05,0);
+const kalash=(g,x,y,z,s)=>{const k=new T.Group();add(k,KAL,GOLD);cyl(k,.6,.6,.07,RED,0,.5,0,40);for(let i=0;i<8;i++){const l=new T.Shape();l.moveTo(0,0);l.quadraticCurveTo(.2,.35,0,.85);l.quadraticCurveTo(-.2,.35,0,0);const h=new T.Group();h.rotation.y=i*Math.PI/4;add(h,new T.ShapeGeometry(l),LEAF,0,1.1,.2,o=>o.rotation.x=.75);k.add(h)}add(k,new T.SphereGeometry(.36,24,18),WOOD,0,1.5,0,o=>o.scale.y=1.25);add(k,new T.ConeGeometry(.12,.3,10),WOOD,0,2.02,0);k.position.set(x,y,z);k.scale.setScalar(s);g.add(k)};
+const fire=(g,y,s,n=7)=>{for(let i=0;i<n;i++){const f=flame(s*(i?.7:1.15)),a=i*2.4;f.position.set(i?Math.cos(a)*s*.32:0,y,i?Math.sin(a)*s*.32:0);g.add(f);g.userData.f.push(f)}};
+const base=g=>{cyl(g,1.75,1.85,.16,RED,0,-.08,0,64);cyl(g,1.62,1.62,.05,PALE,0,.02,0,64)};
+const make={
+ griha:g=>{base(g);kalash(g,0,.05,0,1.12);for(const s of[-1,1]){const d=diya();d.position.set(s*1.15,.05,.6);d.scale.setScalar(.65);g.add(d);g.userData.f.push(d.userData.f);d.userData.f.userData.s=.5}},
+ vivah:g=>{base(g);for(const x of[-1,1])for(const z of[-1,1]){cyl(g,.07,.09,2.1,GOLD,x,1.1,z,14);for(let i=0;i<9;i++)add(g,new T.IcosahedronGeometry(.1,1),i%2?mat('#ff8a0a'):WHITE,x+Math.cos(i*1.6)*.09,.35+i*.21,z+Math.sin(i*1.6)*.09)}
+  box(g,2.4,.16,2.4,RED,0,2.2,0);add(g,new T.ConeGeometry(1.65,.75,4),mat('#e8461e',{flatShading:true}),0,2.65,0,o=>o.rotation.y=Math.PI/4);add(g,KAL,GOLD,0,2.95,0,o=>o.scale.setScalar(.25));
+  for(let s=0;s<4;s++)for(let i=0;i<=20;i++){const u=i/20*2-1,y=2.1-.28*Math.abs(Math.sin(i/20*Math.PI*3)),q=s%2?[u*1.2,1.2]:[1.2,u*1.2],k=s>1?-1:1;add(g,new T.IcosahedronGeometry(.06,1),GOLD,q[0]*k,y,q[1]*k)}
+  box(g,.75,.16,.75,CLAY,0,.12,0);box(g,.55,.14,.55,STONE2,0,.26,0);fire(g,.3,.6,5)},
+ katha:g=>{base(g);for(const s of[-1,1]){box(g,1.5,.07,1.1,WOOD,0,.62,0,o=>{o.rotation.x=s*.75});}
+  for(const s of[-1,1]){const pg=new T.PlaneGeometry(1.15,1.35,14,1),p=pg.attributes.position;for(let i=0;i<p.count;i++){const u=(p.getX(i)+.575)/1.15;p.setZ(i,.24*Math.sin(u*Math.PI*.9))}if(s<0)pg.scale(-1,1,1);pg.computeVertexNormals();const h=new T.Group();h.position.set(0,1.08,.1);h.rotation.x=-.85;const m=add(h,pg,mat('#fff6df',{side:2}),s*.575,0,.03);box(h,1.22,1.45,.04,RED,s*.61,0,-.02);
+   for(let i=0;i<7;i++)box(h,.78,.035,.01,DARK,s*.6,.45-i*.15,.285);g.add(h)}
+  for(const s of[-1,1]){const d=diya();d.position.set(s*1.25,.05,.75);d.scale.setScalar(.6);g.add(d);g.userData.f.push(d.userData.f)}},
+ rudra:g=>{base(g);cyl(g,1.05,1.2,.22,BLACK,0,.16,0,48);cyl(g,.7,.85,.25,BLACK,0,.38,0,48);cyl(g,1.1,1.02,.16,BLACK,0,.56,0,48);box(g,.42,.14,1,BLACK,0,.57,1.15);
+  cyl(g,.46,.5,1,BLACK,0,1.1,0,40);add(g,new T.SphereGeometry(.46,40,20,0,7,0,Math.PI/2),BLACK,0,1.6,0);for(const y of[1.28,1.38,1.48])cyl(g,.475,.478,.035,WHITE,0,y,0,40);add(g,new T.SphereGeometry(.07,16,12),RED,0,1.38,.46);
+  for(let i=0;i<3;i++)add(g,new T.CircleGeometry(.15,16),LEAF,(i-1)*.17,2.07+(i===1?.05:0),.1+(i===1?.12:0),o=>{o.rotation.x=-1.1;o.scale.y=1.5});
+  add(g,KAL,GOLD,0,2.55,0,o=>o.scale.setScalar(.42));g.userData.drop=[0,1,2].map(i=>add(g,new T.SphereGeometry(.04,10,8),WHITE,0,2.4,0))},
+ graha:g=>{base(g);box(g,2.35,.22,2.35,WOOD,0,.15,0);const c=['#8b8f96','#f5e9d8','#d8321e','#2f9a4a','#ff7a10','#f4c430','#fff7ea','#34406e','#6b4a3a'];for(let i=0;i<9;i++){const x=(i%3-1)*.76,z=((i/3|0)-1)*.76,m=mat(c[i],{roughness:.35}),r=i===4?.36:.25;box(g,.68,.06,.68,i%2?WHITE:RED,x,.29,z);add(g,new T.SphereGeometry(r,32,24),m,x,.36+r+(i===4?.35:0),z);if(i===4){cyl(g,.2,.28,.35,GOLD,x,.48,z);for(let k=0;k<12;k++)add(g,new T.ConeGeometry(.055,.2,6),GOLD,Math.cos(k*Math.PI/6)*.48,1.07+Math.sin(k*Math.PI/6)*.48,0,o=>o.rotation.z=k*Math.PI/6-Math.PI/2)}}},
+ havan:g=>{base(g);[2.2,1.75,1.3].forEach((w,i)=>{box(g,w,.26,w,[RED,mat('#ffc22e'),CLAY][i],0,.18+i*.26,0)});box(g,1,.04,1,DARK,0,.85,0);for(let i=0;i<4;i++)cyl(g,.08,.08,1.05,WOOD,0,.93+i*.09,0,10,o=>{o.rotation.z=Math.PI/2;o.rotation.y=i*.8});fire(g,1,1.05,9)}};
+const models=PUJAS.map(p=>{const g=new T.Group();g.userData.f=[];make[p.k](g);g.visible=false;S2.add(g);return g});
+let now=0,pop=1,vis2=false;const O2={a:.4,v:0,go:()=>dirty()};dragger($('model'),O2);
+window.showModel=i=>{models[now].visible=false;now=i;models[i].visible=true;pop=still?1:0;dirty()};showModel(curPuja());
+const draw2=()=>{const g=models[now];pop+=(1-pop)*.1;g.rotation.y=O2.a+(1-pop)*-2;g.scale.setScalar((.6+.4*pop)*(now===1?.86:1));g.position.y=now===4||now===2?.35:0;for(const f of g.userData.f){flick(f,t);f.rotation.y=-g.rotation.y}
+ g.userData.drop?.forEach((d,i)=>{const u=(t*1.1+i/3)%1;d.position.y=2.5-u*u*.45});R2.render(S2,C2)};
+
+// ================= Loop, scroll, sound
+const scroll=()=>{const h=$('home');P=Math.max(0,Math.min(1,scrollY/(h.offsetHeight-innerHeight)))};
+function frame(n){queued=false;const dt=Math.min(.05,(n-last)/1000||.016);last=n;if(!still){t+=dt;O2.a+=dt*.35}if(vis)draw();if(vis2)draw2();if(!still&&(vis||vis2))dirty()}
+function dirty(){if(!queued){queued=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',()=>{scroll();dirty()},{passive:true});
+const ro=new ResizeObserver(()=>{size(R,$('temple'),C);size(R2,$('model'),C2);scroll();dirty()});ro.observe($('temple'));ro.observe($('model'));
+const io=new IntersectionObserver(es=>{for(const e of es)e.target.id==='temple'?vis=e.isIntersecting:vis2=e.isIntersecting;dirty()});io.observe($('temple'));io.observe($('model'));
+let ac;const ding=(base,vol,len)=>{try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();const n=ac.currentTime;[[1,1],[2.01,.6],[2.76,.45],[4.1,.28],[5.43,.18]].forEach(([f,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=base*f;g.gain.setValueAtTime(vol*a,n);g.gain.exponentialRampToValueAtTime(.0001,n+len/Math.sqrt(f));o.connect(g).connect(ac.destination);o.start(n);o.stop(n+len)})}catch{}};
+const ring=()=>{swing=still?0:.5;ding(430,.16,4);dirty()};$('ring').onclick=ring;
+const ray=new T.Raycaster();$('temple').addEventListener('click',e=>{const b=$('temple').getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),C);if(ray.intersectObject(bell,true).length)ring()});
+$('light').onclick=()=>{lit++;if(lit<=40){const a=lit*2.4;float(Math.cos(a)*(1+lit*.13),8.5+Math.sin(a)*(.6+lit*.02),!still)}ding(1180,.05,1.6);$('count').textContent=lit===1?'Your diya is on the water.':lit+' diyas are on the water.';dirty()};
+}catch(e){console.error(e);document.getElementById('ring').hidden=true}
+if(!window.THREE)for(const i of['ring','light'])document.getElementById(i).hidden=true;
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
